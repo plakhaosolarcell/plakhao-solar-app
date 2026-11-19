@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project overview
 
-Single-page product-selection web app for ห้างหุ้นส่วนจำกัด ปลาขาว โซล่าร์เซลล์ (Plakhao Solar Cell, an official Handuro dealer). Customers tick the product groups they want (on-grid, hybrid off-grid, solar water pumps, etc.), drill down to a specific pump model, then get a Thai-language text summary they can copy to LINE OA or download as a PDF quote.
+Single-page product-selection web app for ห้างหุ้นส่วนจำกัด ปลาขาว โซล่าร์เซลล์ (Plakhao Solar Cell, an official Handuro dealer). Customers tick the product groups they want (on-grid, hybrid off-grid, solar water pumps, Solar Air by Handuro Sinclair, etc.), drill down to a specific pump model or Solar Air capacity, then get a Thai-language text summary they can copy to LINE OA or download as a PDF quote.
 
 All UI text, form values and generated summaries are in **Thai**. Keep new copy in Thai and match the existing tone.
 
@@ -16,7 +16,7 @@ Plain static site: no build step, package manager, linter or tests. Open `index.
 
 - `index.html`: all markup, including the **full product catalog**. Every pump model is a hard-coded `<input type="radio">` whose `value` is the model code and whose `data-outlet`, `data-impeller` and `data-price` attributes carry the specs used in the summary. The visible price text (`.pump-model-price-inline`) is duplicated by hand, so update both the attribute and the label when prices change.
 - `app.js`: vanilla JS, no modules. It does three things:
-  1. **Progressive disclosure**: a chain of `update*()` functions shows or hides nested fieldsets and toggles `required`/`checked` on their inputs. Chain: interest → pump type → motor type → (DC Brushless → size `submersibleSize` → `submersibleModel`) or (AC/DC → series `submersibleAcDcSeries` → `submersibleAcDcModel`). On-grid: phase → watt.
+  1. **Progressive disclosure**: a chain of `update*()` functions shows or hides nested fieldsets and toggles `required`/`checked` on their inputs. Chain: interest → pump type → motor type → (DC Brushless → size `submersibleSize` → `submersibleModel`) or (AC/DC → series `submersibleAcDcSeries` → `submersibleAcDcModel`). On-grid: phase → watt. Solar Air: select one Handuro Sinclair capacity (9000 BTU/17,600 baht, 12000 BTU/19,600 baht, 18000 BTU/24,900 baht, or 24000 BTU/29,500 baht), all with a 7-year compressor and parts warranty.
   2. **Submit handler**: validates each level (with explicit per-series checks and Thai error messages) and builds the summary string in `#selection-summary`.
   3. **Order actions**: copies the summary to the clipboard before opening LINE OA (`https://lin.ee/wcWW3oN`), and builds the PDF from an off-screen `.pdf-render-stage` element through `html2pdf` (shop name, address, tax ID and phone are hard-coded there).
 - `style.css`: dark green theme driven by `:root` variables; it includes the `.pdf-*` styles for the generated PDF.
@@ -37,3 +37,4 @@ The DC Brushless models for ปั๊มจุ่ม are J-300W, J-550W, J-600W,
 
 - `price 2026 web app DC blushless.xlsx`: the source price list for pump models and prices.
 - `552065.jpg`: the shop logo (header and PDF). `logo handuro th.png`: the Handuro logo (header and background watermark). Some filenames contain spaces, so quote or URL-encode them.
+- `60550.jpg`: Solar Air Handuro Sinclair capacity guide shown when customers select Solar Air.

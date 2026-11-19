@@ -1,10 +1,11 @@
-const CACHE_NAME = "plakhao-solar-v2";
+const CACHE_NAME = "plakhao-solar-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
   "./manifest.webmanifest",
+  "./60550.jpg",
   "./552065.jpg",
   "./logo handuro th.png",
   "./icon-192.png",

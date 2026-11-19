@@ -1,5 +1,6 @@
 const interestForm = document.querySelector("#interest-form");
 const onGridInterest = interestForm.querySelector('input[name="interest"][value="ระบบออนกริด"]');
+const solarAirInterest = interestForm.querySelector('input[name="interest"][value="Solar Air"]');
 const pumpInterest = interestForm.querySelector('input[name="interest"][value="โซล่าร์ปั๊มน้ำ"]');
 const pumpDetailsWrap = document.querySelector("#pump-details-wrap");
 const pumpTypeOptions = interestForm.querySelectorAll('input[name="pumpType"]');
@@ -78,6 +79,8 @@ const sumpJ1300wModelOptions = sumpJ1300wModels.querySelectorAll('input[name="su
 const sumpJ1500wModels = document.querySelector("#sump-j1500w-models");
 const sumpJ1500wModelOptions = sumpJ1500wModels.querySelectorAll('input[name="sumpJ1500wModel"]');
 const onGridDetailsWrap = document.querySelector("#ongrid-details-wrap");
+const solarAirDetailsWrap = document.querySelector("#solar-air-details-wrap");
+const solarAirModelOptions = interestForm.querySelectorAll('input[name="solarAirModel"]');
 const onGridPhaseOptions = interestForm.querySelectorAll('input[name="ongridPhase"]');
 const onGridWattWrap = document.querySelector("#ongrid-watt-wrap");
 const onGridWattOptions = interestForm.querySelectorAll('input[name="ongridWatt"]');
@@ -128,6 +131,7 @@ function restoreSelection() {
   });
   pumpDetailsWrap.hidden = !pumpInterest.checked;
   onGridDetailsWrap.hidden = !onGridInterest.checked;
+  updateSolarAirOptions();
   otherDetailsWrap.hidden = !otherInterest.checked;
   updatePumpMotorOptions();
   updateOnGridWattOptions();
@@ -144,6 +148,7 @@ clearSelectionButton.addEventListener("click", () => {
   otherDetails.value = "";
   pumpDetailsWrap.hidden = true;
   onGridDetailsWrap.hidden = true;
+  updateSolarAirOptions();
   otherDetailsWrap.hidden = true;
   updatePumpMotorOptions();
   updateOnGridWattOptions();
@@ -460,6 +465,16 @@ onGridInterest.addEventListener("change", () => {
   updateOnGridWattOptions();
 });
 
+solarAirInterest.addEventListener("change", updateSolarAirOptions);
+
+function updateSolarAirOptions() {
+  solarAirDetailsWrap.hidden = !solarAirInterest.checked;
+  solarAirModelOptions.forEach((input) => {
+    input.required = solarAirInterest.checked;
+    if (!solarAirInterest.checked) input.checked = false;
+  });
+}
+
 onGridPhaseOptions.forEach((input) => input.addEventListener("change", updateOnGridWattOptions));
 
 function updateOnGridWattOptions() {
@@ -606,6 +621,12 @@ interestForm.addEventListener("submit", (event) => {
   if (selectedInterests.length === 0) {
     selectionSummary.textContent = "กรุณาเลือกกลุ่มสินค้าที่สนใจอย่างน้อย 1 รายการ";
     interestForm.querySelector('input[name="interest"]').focus();
+    return;
+  }
+
+  if (solarAirInterest.checked && !interestForm.querySelector('input[name="solarAirModel"]:checked')) {
+    selectionSummary.textContent = "กรุณาเลือกรุ่น Solar Air Handuro Sinclair";
+    solarAirModelOptions[0].focus();
     return;
   }
 
@@ -1023,6 +1044,13 @@ interestForm.addEventListener("submit", (event) => {
     const selectedWatt = interestForm.querySelector('input[name="ongridWatt"]:checked');
     const onGridIndex = selectedInterests.indexOf("ระบบออนกริด");
     selectedInterests[onGridIndex] = `ระบบออนกริด (${selectedPhase.value}, ${selectedWatt.value})`;
+  }
+
+  if (solarAirInterest.checked) {
+    const selectedSolarAirModel = interestForm.querySelector('input[name="solarAirModel"]:checked');
+    const solarAirIndex = selectedInterests.indexOf("Solar Air");
+    const solarAirPrice = Number(selectedSolarAirModel.dataset.price).toLocaleString("th-TH");
+    selectedInterests[solarAirIndex] = `Solar Air Handuro Sinclair (${selectedSolarAirModel.value}, ${solarAirPrice} บาท, ${selectedSolarAirModel.dataset.warranty})`;
   }
 
   if (otherInterest.checked && otherDetails.value.trim()) {

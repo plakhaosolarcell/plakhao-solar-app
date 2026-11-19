@@ -103,6 +103,8 @@ legend span { color: var(--muted); font-size: 11px; font-weight: 400; white-spac
 /* ---------- Nested drill-down sections ---------- */
 .other-details { margin-top: 14px; padding: 16px; display: grid; gap: 7px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-soft); animation: rise-in 180ms ease-out both; }
 .other-details[hidden] { display: none; }
+.solar-air-guide { width: 100%; max-width: 460px; margin: 0 auto 8px; }
+.solar-air-guide img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .phase-fieldset legend { margin-bottom: 8px; font-size: 12px; }
 .pump-fieldset legend { margin-bottom: 8px; font-size: 12px; }
 .pump-motor-settings { margin-top: 10px; display: grid; gap: 10px; }
@@ -130,6 +132,10 @@ legend span { color: var(--muted); font-size: 11px; font-weight: 400; white-spac
 .phase-option:hover { border-color: var(--accent-line); }
 .phase-option:has(input:checked) { color: var(--accent-strong); border-color: var(--accent); background: var(--accent-soft); }
 .phase-option input { margin: 0; accent-color: var(--accent); }
+.solar-air-option { width: 100%; align-items: flex-start; }
+.solar-air-option > span { display: grid; gap: 4px; }
+.solar-air-price { display: none; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.solar-air-option:has(input:checked) .solar-air-price { display: block; color: var(--accent-strong); font-weight: 600; }
 .other-details label { font-size: 12px; font-weight: 600; }
 .other-details input { width: 100%; min-height: 44px; padding: 0 13px; color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-sm); outline: none; background: var(--surface); font-size: 13px; transition: border-color 160ms ease, box-shadow 160ms ease; }
 .other-details input::placeholder { color: var(--muted); }
