@@ -2,6 +2,10 @@ const interestForm = document.querySelector("#interest-form");
 const onGridInterest = interestForm.querySelector('input[name="interest"][value="ระบบออนกริด"]');
 const solarAirInterest = interestForm.querySelector('input[name="interest"][value="Solar Air"]');
 const pumpInterest = interestForm.querySelector('input[name="interest"][value="โซล่าร์ปั๊มน้ำ"]');
+const dealerInterest = interestForm.querySelector('input[name="interest"][value="สมัครตัวแทนจำหน่ายสินค้า Handuro"]');
+const dealerDetailsWrap = document.querySelector("#dealer-details-wrap");
+const dealerTextInputs = dealerDetailsWrap.querySelectorAll('input[type="text"], input[type="tel"], input[type="email"], textarea');
+const dealerProductOptions = dealerDetailsWrap.querySelectorAll('input[name="dealerProductInterest"]');
 const pumpDetailsWrap = document.querySelector("#pump-details-wrap");
 const pumpTypeOptions = interestForm.querySelectorAll('input[name="pumpType"]');
 const pumpMotorOptions = interestForm.querySelectorAll("[data-pump-motor]");
@@ -88,13 +92,19 @@ const otherInterest = document.querySelector("#other-interest");
 const otherDetailsWrap = document.querySelector("#other-details-wrap");
 const otherDetails = document.querySelector("#other-details");
 const selectionSummary = document.querySelector("#selection-summary");
+const dealerSubmissionStatus = document.querySelector("#dealer-submission-status");
 const selectionActions = document.querySelector("#selection-actions");
+const submitButton = interestForm.querySelector('button[type="submit"]');
 const orderAction = document.querySelector("#order-action");
+const lineActionTitle = document.querySelector("#line-action-title");
+const submitActionTitle = document.querySelector("#submit-action-title");
 const orderHandoffStatus = document.querySelector("#order-handoff-status");
 const downloadSummaryPdfButton = document.querySelector("#download-summary-pdf");
 const clearSelectionButton = document.querySelector("#clear-selection");
 
 const SELECTION_STORAGE_KEY = "plakhao-selection";
+const DEALER_APPLICATION_URL = "https://script.google.com/macros/s/AKfycbwLt4jRw5Fu8FXLjAKSrEMLpBXYTZooyaImxJbiruPQyi4vhZ_8w65CbhH4s-VLidWF/exec";
+let dealerSubmissionPending = false;
 
 function saveSelection() {
   const state = {};
@@ -102,7 +112,12 @@ function saveSelection() {
     if (input.checked) {
       if (!state[input.name]) state[input.name] = [];
       state[input.name].push(input.value);
+    } else if (input.matches('input[type="text"], input[type="tel"], input[type="email"]') && input.value.trim()) {
+      state[input.name] = input.value.trim();
     }
+  });
+  interestForm.querySelectorAll("textarea[name]").forEach((textarea) => {
+    if (textarea.value.trim()) state[textarea.name] = textarea.value.trim();
   });
   if (otherDetails.value.trim()) state.otherDetails = otherDetails.value.trim();
   try {
@@ -120,8 +135,9 @@ function restoreSelection() {
   }
   if (!state) return;
   Object.entries(state).forEach(([name, values]) => {
-    if (name === "otherDetails") {
-      otherDetails.value = values;
+    if (!Array.isArray(values)) {
+      const field = interestForm.querySelector(`[name="${CSS.escape(name)}"]`);
+      if (field) field.value = values;
       return;
     }
     values.forEach((value) => {
@@ -132,6 +148,7 @@ function restoreSelection() {
   pumpDetailsWrap.hidden = !pumpInterest.checked;
   onGridDetailsWrap.hidden = !onGridInterest.checked;
   updateSolarAirOptions();
+  updateDealerOptions();
   otherDetailsWrap.hidden = !otherInterest.checked;
   updatePumpMotorOptions();
   updateOnGridWattOptions();
@@ -139,29 +156,63 @@ function restoreSelection() {
 }
 
 function updateClearButton() {
-  const hasSelection = Boolean(interestForm.querySelector("input:checked")) || otherDetails.value.trim() !== "";
+  const hasSelection = Boolean(interestForm.querySelector("input:checked"))
+    || Array.from(interestForm.querySelectorAll('input[type="text"], input[type="tel"], input[type="email"], textarea'))
+      .some((input) => input.value.trim() !== "");
   clearSelectionButton.hidden = !hasSelection;
+}
+
+function updateDealerOptions() {
+  dealerDetailsWrap.hidden = !dealerInterest.checked;
+  dealerTextInputs.forEach((input) => {
+    input.required = dealerInterest.checked;
+    if (!dealerInterest.checked) input.value = "";
+  });
+  if (!dealerInterest.checked) dealerProductOptions.forEach((input) => { input.checked = false; });
+}
+
+function updateSubmitAction() {
+  const dealerApplicationComplete = dealerInterest.checked
+    && Array.from(dealerTextInputs).every((input) => input.value.trim() !== "")
+    && Boolean(dealerDetailsWrap.querySelector('input[name="dealerProductInterest"]:checked'));
+  submitActionTitle.textContent = dealerApplicationComplete
+    ? "ส่งข้อมูลการสมัครตัวแทน"
+    : "แสดงสรุปรายการที่สนใจ";
+}
+
+function updateLineAction() {
+  lineActionTitle.textContent = dealerInterest.checked
+    ? "ติดต่อสมัครตัวแทนผ่าน LINE OA"
+    : "สั่งซื้อผ่าน LINE OA";
 }
 
 clearSelectionButton.addEventListener("click", () => {
   interestForm.querySelectorAll("input:checked").forEach((input) => { input.checked = false; });
+  dealerTextInputs.forEach((input) => { input.value = ""; });
   otherDetails.value = "";
   pumpDetailsWrap.hidden = true;
   onGridDetailsWrap.hidden = true;
   updateSolarAirOptions();
+  updateDealerOptions();
   otherDetailsWrap.hidden = true;
   updatePumpMotorOptions();
   updateOnGridWattOptions();
   selectionSummary.textContent = "";
+  if (!dealerSubmissionPending) dealerSubmissionStatus.textContent = "";
   selectionActions.hidden = true;
   orderHandoffStatus.textContent = "";
   try {
     localStorage.removeItem(SELECTION_STORAGE_KEY);
   } catch {}
   updateClearButton();
+  updateLineAction();
+  updateSubmitAction();
 });
 
 restoreSelection();
+updateDealerOptions();
+updateLineAction();
+updateSubmitAction();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
@@ -495,17 +546,28 @@ interestForm.addEventListener("change", () => {
   selectionSummary.textContent = "";
   selectionActions.hidden = true;
   orderHandoffStatus.textContent = "";
+  updateDealerOptions();
+  updateLineAction();
+  updateSubmitAction();
   saveSelection();
 });
 
 otherDetails.addEventListener("input", saveSelection);
+dealerTextInputs.forEach((input) => input.addEventListener("input", () => {
+  updateSubmitAction();
+  saveSelection();
+}));
 
 orderAction.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(selectionSummary.textContent);
-    orderHandoffStatus.textContent = "คัดลอกรายการแล้ว เปิด LINE แล้ววางข้อความเพื่อส่งคำสั่งซื้อ";
+    orderHandoffStatus.textContent = dealerInterest.checked
+      ? "คัดลอกรายการแล้ว เปิด LINE แล้ววางข้อความเพื่อติดต่อสมัครตัวแทนจำหน่าย"
+      : "คัดลอกรายการแล้ว เปิด LINE แล้ววางข้อความเพื่อส่งคำสั่งซื้อ";
   } catch {
-    orderHandoffStatus.textContent = "เปิด LINE แล้ว สามารถคัดลอกรายการจากสรุปด้านบนเพื่อส่งคำสั่งซื้อ";
+    orderHandoffStatus.textContent = dealerInterest.checked
+      ? "เปิด LINE แล้ว สามารถคัดลอกรายการจากสรุปด้านบนเพื่อติดต่อสมัครตัวแทนจำหน่าย"
+      : "เปิด LINE แล้ว สามารถคัดลอกรายการจากสรุปด้านบนเพื่อส่งคำสั่งซื้อ";
   }
 });
 
@@ -611,8 +673,10 @@ downloadSummaryPdfButton.addEventListener("click", async () => {
   }
 });
 
-interestForm.addEventListener("submit", (event) => {
+interestForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (dealerSubmissionPending) return;
+  dealerSubmissionStatus.textContent = "";
   const selectedInterests = Array.from(
     interestForm.querySelectorAll('input[name="interest"]:checked'),
     (input) => input.value,
@@ -622,6 +686,20 @@ interestForm.addEventListener("submit", (event) => {
     selectionSummary.textContent = "กรุณาเลือกกลุ่มสินค้าที่สนใจอย่างน้อย 1 รายการ";
     interestForm.querySelector('input[name="interest"]').focus();
     return;
+  }
+
+  if (dealerInterest.checked) {
+    const emptyDealerField = Array.from(dealerTextInputs).find((input) => !input.value.trim());
+    if (emptyDealerField) {
+      selectionSummary.textContent = "กรุณากรอกข้อมูลผู้สมัครตัวแทนจำหน่ายให้ครบทุกช่อง";
+      emptyDealerField.focus();
+      return;
+    }
+    if (!dealerDetailsWrap.querySelector('input[name="dealerProductInterest"]:checked')) {
+      selectionSummary.textContent = "กรุณาเลือกกลุ่มสินค้าที่สนใจอย่างน้อย 1 รายการ";
+      dealerProductOptions[0].focus();
+      return;
+    }
   }
 
   if (solarAirInterest.checked && !interestForm.querySelector('input[name="solarAirModel"]:checked')) {
@@ -1057,7 +1135,57 @@ interestForm.addEventListener("submit", (event) => {
     selectedInterests[selectedInterests.indexOf("อื่นๆ")] = `อื่นๆ: ${otherDetails.value.trim()}`;
   }
 
+  if (dealerInterest.checked) {
+    const dealerProducts = Array.from(dealerProductOptions)
+      .filter((input) => input.checked)
+      .map((input) => input.value);
+    const dealerIndex = selectedInterests.indexOf("สมัครตัวแทนจำหน่ายสินค้า Handuro");
+    selectedInterests[dealerIndex] = [
+      "สมัครตัวแทนจำหน่ายสินค้า Handuro",
+      `ชื่อ-สกุล: ${interestForm.elements.dealerFullName.value.trim()}`,
+      `บริษัท/ห้างร้าน: ${interestForm.elements.dealerCompany.value.trim()}`,
+      `ที่อยู่: ${interestForm.elements.dealerAddress.value.trim()}`,
+      `พิกัดร้าน/พื้นที่: ${interestForm.elements.dealerLocation.value.trim()}`,
+      `เบอร์ติดต่อ: ${interestForm.elements.dealerPhone.value.trim()}`,
+      `E-Mail: ${interestForm.elements.dealerEmail.value.trim()}`,
+      `LINE: ${interestForm.elements.dealerLine.value.trim()}`,
+      `กลุ่มสินค้าที่สนใจ: ${dealerProducts.join(", ")}`,
+    ].join(" | ");
+  }
+
   selectionSummary.textContent = `รายการที่คุณเลือก: ${selectedInterests.join(", ")}`;
   orderHandoffStatus.textContent = "";
   selectionActions.hidden = false;
+
+  if (dealerInterest.checked) {
+    const data = {
+      fullName: interestForm.elements.dealerFullName.value.trim(),
+      company: interestForm.elements.dealerCompany.value.trim(),
+      address: interestForm.elements.dealerAddress.value.trim(),
+      location: interestForm.elements.dealerLocation.value.trim(),
+      phone: interestForm.elements.dealerPhone.value.trim(),
+      email: interestForm.elements.dealerEmail.value.trim(),
+      line: interestForm.elements.dealerLine.value.trim(),
+      productInterests: Array.from(dealerProductOptions).filter((input) => input.checked).map((input) => input.value),
+    };
+
+    dealerSubmissionPending = true;
+    submitButton.disabled = true;
+    dealerSubmissionStatus.textContent = "กำลังส่งข้อมูลสมัครตัวแทน...";
+    try {
+      await fetch(DEALER_APPLICATION_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: JSON.stringify(data),
+      });
+      dealerSubmissionStatus.textContent = "ส่งคำขอแล้ว แต่เว็บไซต์ไม่สามารถยืนยันการบันทึกได้ กรุณาติดต่อร้านผ่าน LINE เพื่อตรวจสอบก่อนส่งซ้ำ";
+    } catch (error) {
+      console.error("ส่งข้อมูลสมัครตัวแทนไม่สำเร็จ", error);
+      dealerSubmissionStatus.textContent = "ไม่สามารถยืนยันการส่งข้อมูลได้ กรุณาติดต่อร้านผ่าน LINE เพื่อตรวจสอบก่อนส่งซ้ำ";
+    } finally {
+      dealerSubmissionPending = false;
+      submitButton.disabled = false;
+    }
+  }
 });

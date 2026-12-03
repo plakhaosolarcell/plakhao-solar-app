@@ -76,6 +76,12 @@
                   <span class="option-title">Solar Air</span><span class="option-detail">เครื่องปรับอากาศพลังงานแสงอาทิตย์ Handuro Sinclair</span>
                 </label>
                 <label class="product-option">
+                  <input type="checkbox" name="interest" value="สมัครตัวแทนจำหน่ายสินค้า Handuro" />
+                  <span class="option-check" aria-hidden="true"></span>
+                  <svg class="option-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 5 7 9v6c0 6 3.8 10.3 9 12 5.2-1.7 9-6 9-12V9l-9-4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m11.5 16 3 3 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="option-title">สมัครตัวแทนจำหน่าย</span><span class="option-detail">สมัครเป็นตัวแทนจำหน่ายสินค้า Handuro</span>
+                </label>
+                <label class="product-option">
                   <input type="checkbox" name="interest" value="แผงโซล่าร์เซลล์" />
                   <span class="option-check" aria-hidden="true"></span>
                   <svg class="option-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m8 6-4 17h24L24 6H8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M11 6 9 23m6-17-1 17m7-17 2 17m-14-6h17M8 12h16M13 23l-2 4m8-4 2 4m-12 0h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
@@ -101,6 +107,47 @@
                 </label>
               </div>
             </fieldset>
+            <div id="dealer-details-wrap" class="other-details dealer-details" hidden>
+              <div class="dealer-form-heading">
+                <h2>ข้อมูลผู้สมัครตัวแทนจำหน่าย</h2>
+                <p>กรุณากรอกข้อมูลสำหรับติดต่อและพิจารณาการสมัครตัวแทนจำหน่ายสินค้า Handuro</p>
+              </div>
+              <div class="dealer-form-grid">
+                <label>ชื่อ-สกุล <span class="required-mark">*</span>
+                  <input id="dealer-full-name" name="dealerFullName" type="text" autocomplete="name" placeholder="ชื่อและนามสกุลผู้ติดต่อ" />
+                </label>
+                <label>ชื่อบริษัท/ห้างร้าน <span class="required-mark">*</span>
+                  <input id="dealer-company" name="dealerCompany" type="text" autocomplete="organization" placeholder="ชื่อบริษัทหรือร้านค้า" />
+                </label>
+                <label class="dealer-field-wide">ที่อยู่ร้าน <span class="required-mark">*</span>
+                  <textarea id="dealer-address" name="dealerAddress" autocomplete="street-address" rows="3" placeholder="เลขที่ หมู่ ถนน ตำบล หรือที่อยู่สำหรับจัดส่งเอกสาร"></textarea>
+                </label>
+                <label class="dealer-field-wide">พิกัดร้าน/พื้นที่ เช่น อำเภอ จังหวัด <span class="required-mark">*</span>
+                  <input id="dealer-location" name="dealerLocation" type="text" placeholder="เช่น อ.น้ำยืน จ.อุบลราชธานี หรือระบุลิงก์แผนที่" />
+                </label>
+                <label>เบอร์ติดต่อ <span class="required-mark">*</span>
+                  <input id="dealer-phone" name="dealerPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="0xx-xxx-xxxx" />
+                </label>
+                <label>E-Mail <span class="required-mark">*</span>
+                  <input id="dealer-email" name="dealerEmail" type="email" autocomplete="email" placeholder="example@email.com" />
+                </label>
+                <label class="dealer-field-wide">LINE <span class="required-mark">*</span>
+                  <input id="dealer-line" name="dealerLine" type="text" placeholder="LINE ID หรือเบอร์โทรที่ใช้ LINE" />
+                </label>
+              </div>
+              <fieldset class="dealer-interest-fieldset">
+                <legend>สนใจกลุ่มสินค้า <span>เลือกได้มากกว่า 1 รายการ</span></legend>
+                <div class="phase-options">
+                  <label class="phase-option"><input type="checkbox" name="dealerProductInterest" value="ระบบออนกริด" /> <span>ระบบออนกริด</span></label>
+                  <label class="phase-option"><input type="checkbox" name="dealerProductInterest" value="ระบบ Hybrid off grid" /> <span>ระบบ Hybrid off grid</span></label>
+                  <label class="phase-option"><input type="checkbox" name="dealerProductInterest" value="โซล่าร์ปั๊มน้ำ" /> <span>โซล่าร์ปั๊มน้ำ</span></label>
+                  <label class="phase-option"><input type="checkbox" name="dealerProductInterest" value="Solar Air" /> <span>Solar Air Handuro Sinclair</span></label>
+                  <label class="phase-option"><input type="checkbox" name="dealerProductInterest" value="แผงโซล่าร์เซลล์" /> <span>แผงโซล่าร์เซลล์</span></label>
+                  <label class="phase-option"><input type="checkbox" name="dealerProductInterest" value="อินเวอร์เตอร์" /> <span>อินเวอร์เตอร์</span></label>
+                  <label class="phase-option"><input type="checkbox" name="dealerProductInterest" value="แบตเตอรี่" /> <span>แบตเตอรี่</span></label>
+                </div>
+              </fieldset>
+            </div>
             <div id="pump-details-wrap" class="other-details pump-details" hidden>
               <fieldset class="pump-fieldset">
                 <legend>เลือกประเภทปั๊มน้ำ <span>เลือกได้มากกว่า 1 รายการ</span></legend>
@@ -432,14 +479,15 @@
               <input id="other-details" name="otherDetails" type="text" placeholder="เช่น แบตเตอรี่ หรืออุปกรณ์เสริม" />
             </div>
             <div class="form-footer">
-              <button class="submit-button" type="submit"><span>แสดงสรุปรายการที่สนใจ</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="submit-button" type="submit"><span id="submit-action-title">แสดงสรุปรายการที่สนใจ</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               <button id="clear-selection" class="clear-button" type="button" hidden>ล้างรายการที่เลือก</button>
               <p id="selection-summary" class="selection-summary" aria-live="polite" role="status"></p>
+              <p id="dealer-submission-status" class="order-handoff-status" aria-live="polite" role="status"></p>
             </div>
             <div id="selection-actions" class="selection-actions" hidden>
               <a id="order-action" class="action-button order-action" href="https://lin.ee/wcWW3oN" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span class="action-copy"><span>สั่งซื้อผ่าน LINE OA</span><small>@373fbeml</small></span>
+                <span class="action-copy"><span id="line-action-title">สั่งซื้อผ่าน LINE OA</span><small>@373fbeml</small></span>
               </a>
               <a class="action-button contact-action" href="https://lin.ee/wcWW3oN" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-3 2v-5.5a7.5 7.5 0 1 1 16-4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 11.5h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>

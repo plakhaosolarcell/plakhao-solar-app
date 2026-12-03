@@ -1,4 +1,4 @@
-const CACHE_NAME = "plakhao-solar-v6";
+const CACHE_NAME = "plakhao-solar-v10";
 const APP_SHELL = [
   "./",
   "./index.html",

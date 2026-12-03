@@ -103,6 +103,16 @@ legend span { color: var(--muted); font-size: 11px; font-weight: 400; white-spac
 /* ---------- Nested drill-down sections ---------- */
 .other-details { margin-top: 14px; padding: 16px; display: grid; gap: 7px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-soft); animation: rise-in 180ms ease-out both; }
 .other-details[hidden] { display: none; }
+.dealer-details { padding: 20px; gap: 16px; }
+.dealer-form-heading { display: grid; gap: 4px; }
+.dealer-form-heading h2 { margin: 0; color: var(--accent-strong); font-size: 16px; }
+.dealer-form-heading p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.dealer-form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.dealer-form-grid label { display: grid; align-content: start; gap: 6px; }
+.dealer-field-wide { grid-column: 1 / -1; }
+.required-mark { color: #b3261e; }
+.dealer-interest-fieldset { padding-top: 14px; border-top: 1px solid var(--line); }
+.dealer-interest-fieldset legend { margin-bottom: 10px; font-size: 12px; }
 .solar-air-guide { width: 100%; max-width: 460px; margin: 0 auto 8px; }
 .solar-air-guide img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .phase-fieldset legend { margin-bottom: 8px; font-size: 12px; }
@@ -140,6 +150,10 @@ legend span { color: var(--muted); font-size: 11px; font-weight: 400; white-spac
 .other-details input { width: 100%; min-height: 44px; padding: 0 13px; color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-sm); outline: none; background: var(--surface); font-size: 13px; transition: border-color 160ms ease, box-shadow 160ms ease; }
 .other-details input::placeholder { color: var(--muted); }
 .other-details input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(14, 122, 85, 0.14); }
+.other-details .phase-option input { width: auto; min-height: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+.other-details textarea { width: 100%; min-height: 82px; padding: 10px 13px; resize: vertical; color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-sm); outline: none; background: var(--surface); font: inherit; font-size: 13px; line-height: 1.6; transition: border-color 160ms ease, box-shadow 160ms ease; }
+.other-details textarea::placeholder { color: var(--muted); }
+.other-details textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(14, 122, 85, 0.14); }
 
 /* ---------- Submit & summary ---------- */
 .form-footer { min-height: 48px; margin-top: 20px; display: flex; align-items: center; gap: 16px; }
@@ -234,6 +248,8 @@ legend span { color: var(--muted); font-size: 11px; font-weight: 400; white-spac
   .product-option { min-height: 108px; padding: 12px 10px 10px; }
   .option-title { font-size: 12px; }
   .option-detail { font-size: 9px; }
+  .dealer-form-grid { grid-template-columns: 1fr; }
+  .dealer-field-wide { grid-column: auto; }
   .form-footer { align-items: flex-start; flex-direction: column; gap: 10px; }
   .submit-button { width: 100%; }
   .clear-button { width: 100%; }
